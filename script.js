@@ -1,4 +1,4 @@
-// Ballsport Akademie – news from news.js, scroll reveal, accordion (one open at a time), news toggle, sport spin, topbar state
+// Ballsport Akademie – news from news.js, scroll reveal, accordion (one open at a time), news toggle, sport spin, topbar state, partner banner
 
 const newsList = document.getElementById("news-list");
 const newsToggle = document.getElementById("news-toggle");
@@ -322,3 +322,36 @@ const topbar = document.getElementById("topbar");
 const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 8);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
+
+// Partner banner: repeat the logo list until it fills the width, then the
+// track slides left by exactly one list and starts over without a jump
+const partnerTrack = document.querySelector(".partners-track");
+const PARTNER_SPEED = 40; // pixels per second
+
+const fillPartners = () => {
+  const set = partnerTrack.querySelector(".partners-set");
+  partnerTrack.querySelectorAll(".partners-set + .partners-set").forEach((c) => c.remove());
+  if (reduceMotion.matches) return;
+
+  const setWidth = set.offsetWidth;
+  if (!setWidth) return;
+  const copies = Math.ceil(partnerTrack.parentElement.offsetWidth / setWidth) + 1;
+  for (let n = 1; n < copies; n++) {
+    const copy = set.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+    partnerTrack.append(copy);
+  }
+  partnerTrack.style.setProperty("--set-w", `${setWidth}px`);
+  partnerTrack.style.setProperty("--marquee-dur", `${setWidth / PARTNER_SPEED}s`);
+};
+
+if (partnerTrack) {
+  fillPartners();
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fillPartners, 200);
+  });
+  reduceMotion.addEventListener("change", fillPartners);
+}

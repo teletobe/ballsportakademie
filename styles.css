@@ -203,6 +203,96 @@ a:hover {
   }
 }
 
+/* ---------- Partner-Laufband ---------- */
+
+.partners {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: 0.75rem 0 0.75rem clamp(1rem, 4vw, 2.5rem);
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.partners-label {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  max-width: 9.5rem;
+  padding-right: clamp(1rem, 3vw, 2rem);
+  border-right: 2px solid var(--green-600);
+}
+
+.partners-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* Logos blenden an den Rändern weich ein und aus */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.partners-track {
+  display: flex;
+  width: max-content;
+  animation: partners-scroll var(--marquee-dur, 30s) linear infinite;
+}
+
+.partners-viewport:hover .partners-track,
+.partners-viewport:focus-within .partners-track {
+  animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+  to {
+    transform: translateX(calc(-1 * var(--set-w, 50%)));
+  }
+}
+
+.partners-set {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  /* Abstand auch nach dem letzten Logo, damit die Schleife nahtlos ist */
+  padding: 0 clamp(2rem, 5vw, 3.5rem) 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.partners-set a {
+  display: block;
+}
+
+.partners-set img {
+  height: clamp(34px, 4.5vw, 46px);
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 560px) {
+  .partners {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 0;
+  }
+  .partners-label {
+    max-width: none;
+    padding-right: 0;
+    border-right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .partners-viewport {
+    width: 100%;
+  }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -1173,5 +1263,12 @@ html:not(.js) .acc-panel {
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+  /* Kein Laufband – die Logos lassen sich stattdessen seitlich wischen */
+  .partners-track {
+    animation: none;
+  }
+  .partners-viewport {
+    overflow-x: auto;
   }
 }
